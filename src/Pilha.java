@@ -6,7 +6,7 @@ public class Pilha {
     public static int topo;
 
     public static void main(String[] args) {
-        pessoas = new Pessoa[3];
+        pessoas = new Pessoa[5];
         topo = 0;
 
         Scanner sc = new Scanner(System.in);
@@ -16,7 +16,7 @@ public class Pilha {
     public static void menuPilha(Scanner sc) {
 
         if (pessoas == null) {
-            pessoas = new Pessoa[3];
+            pessoas = new Pessoa[5];
             topo = 0;
         }
         int opcao = 1;

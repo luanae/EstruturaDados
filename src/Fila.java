@@ -5,7 +5,7 @@ public class Fila {
     public static int fim;
 
     public static void main(String[] args){
-        fila = new Pessoa[3];
+        fila = new Pessoa[5];
         fim = 0;
 
         Scanner sc = new Scanner(System.in);
@@ -15,7 +15,7 @@ public class Fila {
     public static void menuFila(Scanner sc){
 
         if (fila == null) {
-            fila = new Pessoa[3];
+            fila = new Pessoa[5];
             fim = 0;
         }
         int opcao = 1;
