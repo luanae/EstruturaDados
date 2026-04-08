@@ -1,7 +1,6 @@
 import java.util.Scanner;
 
 public class Fila {
-
     public static Pessoa[] fila;
     public static int fim;
 
@@ -15,11 +14,14 @@ public class Fila {
 
     public static void menuFila(Scanner sc){
 
+        if (fila == null) {
+            fila = new Pessoa[3];
+            fim = 0;
+        }
         int opcao = 1;
 
         // enquanto a opção selecionada for diferente de 0 ele continua no looping
         while (opcao != 0) {
-            System.out.println();
             System.out.println("-----MENU FILA-----");
             System.out.println("Informe o número correspondente do que deseja: ");
             System.out.println("1 - Inserir pessoa");
@@ -52,11 +54,11 @@ public class Fila {
                     break;
 
                 case 4:
-                    print();
+                    display();
                     break;
 
                 case 5:
-                    System.out.println(empty() ? "Fila vazia!" : "Fila não está vazia!");
+                    System.out.println(isEmpty() ? "Fila vazia!" : "Fila não está vazia!");
                     break;
 
                 case 6:
@@ -91,7 +93,7 @@ public class Fila {
     //remover da fila
     public static Pessoa dequeue(){
         // verifica se n ta vazio
-        if (!empty()) {
+        if (!isEmpty()) {
             Pessoa pessoa = fila[0];
             for(int i = 0; i < size() - 1; i++){
                 fila[i] = fila[i + 1];
@@ -110,7 +112,7 @@ public class Fila {
     }
 
     //verificar se a fila está vazia
-    public static boolean empty(){
+    public static boolean isEmpty(){
         // Se o tamanho for 0, está vazia
         return size() == 0;
     }
@@ -122,7 +124,7 @@ public class Fila {
 
     // mostra o primeiro elemento
     public static Pessoa front(){
-        if (empty()) {
+        if (isEmpty()) {
             System.out.println("Fila vazia!");
             return null;
         }
@@ -130,8 +132,8 @@ public class Fila {
     }
 
     // percorre e mostra todos os elementos
-    public static void print(){
-        if (empty()) {
+    public static void display(){
+        if (isEmpty()) {
             System.out.println("Fila vazia!");
             return;
         }

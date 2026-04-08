@@ -14,11 +14,11 @@ public class Pessoa {
 
     public static Pessoa addPessoa(Scanner sc){
         System.out.println("Nome: ");
-        String nome = sc.next();
+        String nome = sc.nextLine();
         System.out.println("Idade: ");
         int idade = sc.nextInt();
         System.out.println("Profissão: ");
-        String profissao = sc.next();
+        String profissao = sc.nextLine();
         System.out.println();
         return new Pessoa(nome, idade, profissao);
     }
