@@ -2,7 +2,9 @@ import java.util.Scanner;
 
 public class Pilha {
 
+    // armazena os elementos da pilha
     public static Pessoa[] pessoas;
+    // indica a posição do topo da pilha e a quantidade de elementos
     public static int topo;
 
     public static void main(String[] args) {
@@ -15,13 +17,16 @@ public class Pilha {
 
     public static void menuPilha(Scanner sc) {
 
+        // garante que a pilha esteja inicializada se for chamada por outra classe
         if (pessoas == null) {
             pessoas = new Pessoa[5];
             topo = 0;
         }
         int opcao = 1;
 
+        // enquanto a opção selecionada for diferente de 0 ele continua no looping
         while (opcao != 0) {
+            System.out.println();
             System.out.println("-----MENU PILHA-----");
             System.out.println("Informe o número correspondente do que deseja: ");
             System.out.println("1 - Empilhar elemento");
@@ -31,8 +36,12 @@ public class Pilha {
             System.out.println("5 - Verificar se está vazia");
             System.out.println("6 - Verificar se está cheia");
             System.out.println("7 - Mostrar tamanho");
+            System.out.println("8 - Limpar pilha");
             System.out.println("0 - Sair");
             opcao = sc.nextInt();
+            System.out.println();
+            System.out.println("Opcção escolhida: " + opcao);
+            System.out.println();
 
             switch (opcao){
                 case 1:
@@ -69,6 +78,11 @@ public class Pilha {
                     System.out.println("Tamanho da pilha: " + size());
                     break;
 
+                case 8:
+                    clear();
+                    System.out.println("Pilha limpa!");
+                    break;
+
                 case 0:
                     System.out.println("Saindo do menu da pilha!");
                     break;
@@ -79,17 +93,17 @@ public class Pilha {
         }
     }
 
-    // empilhar um item na pilha
+    // Insere um novo elemento no topo da pilha
     public static void push(Pessoa pessoa){
         if (isFull()) {
-            System.out.println("Pilha cheia!");
+            System.out.println("Pilha cheia, elemento não pode ser inserido!");
             return;
         }
         pessoas[topo] = pessoa;
         topo++;
     }
 
-    // remove um item da pilha e retorna ele
+    // remove o item do topo da pilha e retorna ele
     public static Pessoa pop(){
         if (isEmpty()) {
             System.out.println("Pilha vazia!");
@@ -131,5 +145,10 @@ public class Pilha {
         for (int i = topo - 1; i >= 0; i--) {
             System.out.println(pessoas[i]);
         }
+    }
+
+    // limpa todos os elementos da pilha
+    public static void clear(){
+        topo = 0; // zera o topo
     }
 }

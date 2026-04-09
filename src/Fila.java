@@ -1,7 +1,10 @@
 import java.util.Scanner;
 
 public class Fila {
+
+    // armazena os elementos
     public static Pessoa[] fila;
+    // mostra a posição final da fila e a quantidade de elementos
     public static int fim;
 
     public static void main(String[] args){
@@ -14,6 +17,7 @@ public class Fila {
 
     public static void menuFila(Scanner sc){
 
+        // Garante que a fila esteja inicializada se for chamada por outra classe
         if (fila == null) {
             fila = new Pessoa[5];
             fim = 0;
@@ -22,6 +26,7 @@ public class Fila {
 
         // enquanto a opção selecionada for diferente de 0 ele continua no looping
         while (opcao != 0) {
+            System.out.println();
             System.out.println("-----MENU FILA-----");
             System.out.println("Informe o número correspondente do que deseja: ");
             System.out.println("1 - Inserir pessoa");
@@ -31,8 +36,12 @@ public class Fila {
             System.out.println("5 - Verificar se está vazia");
             System.out.println("6 - Verificar se está cheia");
             System.out.println("7 - Mostrar tamanho");
+            System.out.println("8 - Limpar Fila");
             System.out.println("0 - Sair");
             opcao = sc.nextInt();
+            System.out.println();
+            System.out.println("Opcção escolhida: " + opcao);
+            System.out.println();
 
             switch (opcao) {
                 case 1:
@@ -69,6 +78,11 @@ public class Fila {
                     System.out.println("Tamanho da fila: " + size());
                     break;
 
+                case 8:
+                    clear();
+                    System.out.println("Fila limpa!!");
+                    break;
+
                 case 0:
                     System.out.println("Saindo do menu da fila!");
                     break;
@@ -80,10 +94,10 @@ public class Fila {
         }
     }
 
-    // para entrar na fila
+    // insere um elemento no final da fila
     public static void enqueue(Pessoa p){
         if (isFull()) {
-            System.out.println("Fila cheia!");
+            System.out.println("Fila cheia, elemento não pode ser inserido!");
             return;
         }
         fila[fim] = p;
@@ -140,5 +154,10 @@ public class Fila {
         for(int i = 0; i < size(); i++){
             System.out.println(fila[i]);
         }
+    }
+
+    // limpa a fila
+    public static void clear(){
+        fim = 0;
     }
 }
